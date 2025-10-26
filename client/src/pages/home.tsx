@@ -70,13 +70,13 @@ export default function Home() {
             <span className="text-xl font-bold">FB RSS</span>
           </div>
           <nav className="hidden md:flex items-center gap-6">
-            <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a href="#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-features">
               Features
             </a>
-            <a href="#how-it-works" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a href="#how-it-works" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-how-it-works">
               How It Works
             </a>
-            <a href="#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
+            <a href="#faq" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors" data-testid="link-faq">
               FAQ
             </a>
           </nav>
@@ -168,7 +168,7 @@ export default function Home() {
             {/* Results Section */}
             {generatedFeed && (
               <div className="mt-8 pt-8 border-t space-y-4">
-                <div className="flex items-center gap-2 text-primary">
+                <div className="flex items-center gap-2 text-primary" data-testid="status-success">
                   <Check className="h-5 w-5" />
                   <span className="font-semibold">Feed Generated Successfully</span>
                 </div>
@@ -210,12 +210,12 @@ export default function Home() {
 
             {/* Error State */}
             {generateMutation.isError && (
-              <div className="mt-8 pt-8 border-t">
+              <div className="mt-8 pt-8 border-t" data-testid="status-error">
                 <div className="flex items-start gap-3 p-4 bg-destructive/10 rounded-md border border-destructive/20">
                   <AlertCircle className="h-5 w-5 text-destructive mt-0.5" />
                   <div>
                     <div className="font-semibold text-destructive">Error</div>
-                    <div className="text-sm text-muted-foreground mt-1">
+                    <div className="text-sm text-muted-foreground mt-1" data-testid="text-error-message">
                       {generateMutation.error?.message || "Failed to generate feed. Please check the URL and try again."}
                     </div>
                   </div>
@@ -392,31 +392,31 @@ export default function Home() {
             <div>
               <h4 className="font-semibold mb-3 text-sm">Product</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#features" className="hover:text-foreground transition-colors">Features</a></li>
-                <li><a href="#how-it-works" className="hover:text-foreground transition-colors">How It Works</a></li>
-                <li><a href="#faq" className="hover:text-foreground transition-colors">FAQ</a></li>
+                <li><a href="#features" className="hover:text-foreground transition-colors" data-testid="link-footer-features">Features</a></li>
+                <li><a href="#how-it-works" className="hover:text-foreground transition-colors" data-testid="link-footer-how-it-works">How It Works</a></li>
+                <li><a href="#faq" className="hover:text-foreground transition-colors" data-testid="link-footer-faq">FAQ</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-3 text-sm">Resources</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition-colors">Documentation</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">API Reference</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">Support</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-documentation">Documentation</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-api-reference">API Reference</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-support">Support</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-3 text-sm">Legal</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">Terms of Service</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-privacy-policy">Privacy Policy</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-terms-of-service">Terms of Service</a></li>
               </ul>
             </div>
             <div>
               <h4 className="font-semibold mb-3 text-sm">Connect</h4>
               <ul className="space-y-2 text-sm text-muted-foreground">
-                <li><a href="#" className="hover:text-foreground transition-colors">GitHub</a></li>
-                <li><a href="#" className="hover:text-foreground transition-colors">Twitter</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-github">GitHub</a></li>
+                <li><a href="#" className="hover:text-foreground transition-colors" data-testid="link-twitter">Twitter</a></li>
               </ul>
             </div>
           </div>
