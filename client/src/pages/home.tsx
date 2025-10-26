@@ -25,10 +25,10 @@ export default function Home() {
 
   const generateMutation = useMutation({
     mutationFn: async (data: GenerateFeedRequest) => {
-      const response = await apiRequest<RssFeedResponse>("POST", "/api/generate-feed", data);
-      return response;
+      const response = await apiRequest("POST", "/api/generate-feed", data);
+      return await response.json() as RssFeedResponse;
     },
-    onSuccess: (data) => {
+    onSuccess: (data: RssFeedResponse) => {
       setGeneratedFeed(data);
       toast({
         title: "Feed generated successfully",
