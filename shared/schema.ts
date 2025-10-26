@@ -1,18 +1,36 @@
-import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
-import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
-export const users = pgTable("users", {
-  id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  password: text("password").notNull(),
+// RSS Feed Generation Request
+export const generateFeedSchema = z.object({
+  pageUrl: z.string().url("Please enter a valid URL"),
+  pageId: z.string().optional(),
 });
 
-export const insertUserSchema = createInsertSchema(users).pick({
-  username: true,
-  password: true,
+export type GenerateFeedRequest = z.infer<typeof generateFeedSchema>;
+
+// RSS Feed Response
+export const rssFeedResponseSchema = z.object({
+  feedUrl: z.string().url(),
+  pageTitle: z.string(),
+  pageId: z.string(),
+  postsCount: z.number(),
 });
 
-export type InsertUser = z.infer<typeof insertUserSchema>;
-export type User = typeof users.$inferSelect;
+export type RssFeedResponse = z.infer<typeof rssFeedResponseSchema>;
+
+// Facebook Post (for internal use)
+export interface FacebookPost {
+  id: string;
+  message?: string;
+  created_time: string;
+  permalink_url?: string;
+  full_picture?: string;
+}
+
+// Cache Entry
+export interface CacheEntry {
+  feedXml: string;
+  timestamp: number;
+  pageTitle: string;
+  postsCount: number;
+}
